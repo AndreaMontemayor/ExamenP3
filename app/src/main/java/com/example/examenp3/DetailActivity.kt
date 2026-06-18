@@ -197,6 +197,8 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
                 InfoSection(title = "PODERES", content = character.powers)
                 Spacer(modifier = Modifier.height(16.dp))
                 GalleryCarousel(character = character)
+                Spacer(modifier = Modifier.height(16.dp))
+
             }
 
             Row(
