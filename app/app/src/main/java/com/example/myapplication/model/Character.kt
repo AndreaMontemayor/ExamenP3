@@ -16,5 +16,5 @@ data class Character(
     val lore: String,
     val attributes: String,
     val powers: String,
-    val model3D: String // Nombre del archivo 3D (ej: "saga3D")
+    val model3D: String // Ahora aceptará una URL HTTPS
 ) : Serializable

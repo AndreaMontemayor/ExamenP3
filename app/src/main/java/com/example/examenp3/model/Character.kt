@@ -1,5 +1,7 @@
 package com.example.examenp3.model
 
+import java.io.Serializable
+
 data class Character(
     val id: Int,
     val name: String,
@@ -14,4 +16,4 @@ data class Character(
     val powers: String,
     val model3D: String,
     val mainImage: Int
-)
+) : Serializable

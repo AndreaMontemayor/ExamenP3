@@ -16,5 +16,5 @@ val AsprosData = Character(
     lore = "El Santo de Géminis de la era de The Lost Canvas. Su ambición lo llevó a la traición, pero su alma buscó la redención en la batalla final contra Mephistopheles.",
     attributes = "Fuerza: S, Agilidad: S, Sabiduría: A, Cosmos: S",
     powers = "Galaxian Explosion, Another Dimension, Arc Impulse.",
-    model3D = "aspros3D",
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
 )

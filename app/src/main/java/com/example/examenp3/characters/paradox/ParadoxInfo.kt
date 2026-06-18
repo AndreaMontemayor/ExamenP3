@@ -1,8 +1,7 @@
-package com.example.examenp3.characters.aspros
+package com.example.examenp3.characters.paradox
 
 import com.example.examenp3.R
 import com.example.examenp3.model.Character
-
 
 val ParadoxData = Character(
     id = 2,
@@ -17,5 +16,5 @@ val ParadoxData = Character(
     lore = "La primera mujer Santo de Géminis en la era de Omega. Su amor obsesivo y su odio extremo reflejan la dualidad de su constelación.",
     attributes = "Fuerza: B, Agilidad: A, Sabiduría: A, Cosmos: S",
     powers = "Crossroad Mirage, Final Destiny, Scarlet Janus.",
-    model3D = "paradox3D"
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
 )

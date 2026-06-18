@@ -1,8 +1,7 @@
-package com.example.examenp3.characters.aspros
+package com.example.examenp3.characters.integra
 
 import com.example.examenp3.R
 import com.example.examenp3.model.Character
-
 
 val IntegraData = Character(
     id = 3,
@@ -17,5 +16,5 @@ val IntegraData = Character(
     lore = "Hermana gemela de Paradox. A diferencia de su hermana, su lealtad a Atenea es inquebrantable y posee una voluntad de hierro.",
     attributes = "Fuerza: A, Agilidad: A, Sabiduría: S, Cosmos: A",
     powers = "Galaxian Explosion, Another Dimension.",
-    model3D = "integra3D"
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
 )

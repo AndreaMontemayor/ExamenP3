@@ -1,4 +1,4 @@
-package com.example.examenp3.characters.aspros
+package com.example.examenp3.characters.kanon
 
 import com.example.examenp3.R
 import com.example.examenp3.model.Character

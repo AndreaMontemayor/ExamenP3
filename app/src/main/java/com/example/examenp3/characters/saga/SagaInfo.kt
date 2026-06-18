@@ -1,8 +1,7 @@
-package com.example.examenp3.characters.aspros
+package com.example.examenp3.characters.saga
 
 import com.example.examenp3.R
 import com.example.examenp3.model.Character
-
 
 val SagaData = Character(
     id = 0,
@@ -12,10 +11,10 @@ val SagaData = Character(
     origin = "Saint Seiya (Original)",
     loyalty = "Atenea",
     specialAttacks = listOf("Galaxian Explosion", "Another Dimension", "Genma Ken"),
-    mainImage = R.drawable.saga,
+    mainImage = R.drawable.saga, // Usará saga.jpg automáticamente
     gallery = listOf(R.drawable.saga1, R.drawable.saga2, R.drawable.saga3, R.drawable.saga4),
     lore = "El Santo de Oro de Géminis, conocido como uno de los más poderosos de su generación. Posee una personalidad dual que lo llevó a usurpar el trono del Patriarca.",
     attributes = "Fuerza: 10, Agilidad: 9, Sabiduría: 7, Cosmos: Infinito",
     powers = "Control mental, manipulación del espacio y dimensiones.",
-    model3D = "saga3D"
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
 )

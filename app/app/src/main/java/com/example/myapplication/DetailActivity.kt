@@ -2,6 +2,9 @@ package com.example.myapplication
 
 import android.os.Build
 import android.os.Bundle
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -32,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
@@ -70,6 +74,47 @@ class DetailActivity : ComponentActivity() {
 }
 
 @Composable
+fun ThreeDModelViewer(modelUrl: String, modifier: Modifier = Modifier) {
+    val html = """
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+            <style>
+                body { margin: 0; background-color: transparent; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+                model-viewer { width: 100%; height: 100%; background-color: transparent; }
+            </style>
+        </head>
+        <body>
+            <model-viewer src="$modelUrl" 
+                          auto-rotate 
+                          camera-controls 
+                          shadow-intensity="1" 
+                          ar-modes="webxr scene-viewer quick-look">
+            </model-viewer>
+        </body>
+        </html>
+    """.trimIndent()
+
+    AndroidView(
+        modifier = modifier,
+        factory = { context ->
+            WebView(context).apply {
+                settings.javaScriptEnabled = true
+                settings.domStorageEnabled = true
+                settings.loadWithOverviewMode = true
+                settings.useWideViewPort = true
+                settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                backgroundColor = 0x00000000
+                webViewClient = WebViewClient()
+                loadDataWithBaseURL("https://modelviewer.dev/", html, "text/html", "UTF-8", null)
+            }
+        }
+    )
+}
+
+@Composable
 fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
     val characters = listOf(
         SagaData, KanonData, ParadoxData, IntegraData, 
@@ -95,7 +140,7 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
         ) {
             val (infoScroll, imageArea, leftArrow, rightArrow, backButton, technicalSpecs) = createRefs()
 
-            // LADO DERECHO: Imagen principal (Fondo)
+            // ÁREA DERECHA: Modelo 3D o Imagen Principal
             Box(
                 modifier = Modifier
                     .constrainAs(imageArea) {
@@ -106,17 +151,24 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
                         width = Dimension.percent(0.65f)
                         height = Dimension.fillToConstraints
                     },
-                contentAlignment = Alignment.BottomEnd
+                contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(id = character.mainImage),
-                    contentDescription = character.name,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit
-                )
+                if (character.model3D.startsWith("http")) {
+                    ThreeDModelViewer(
+                        modelUrl = character.model3D,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Image(
+                        painter = painterResource(id = character.mainImage),
+                        contentDescription = character.name,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Fit
+                    )
+                }
             }
 
-            // SUPERIOR DERECHA: Información Técnica (PEGAJOSO Y COMPACTO, SIN ESPACIOS)
+            // SUPERIOR DERECHA: Información Técnica
             Surface(
                 modifier = Modifier
                     .constrainAs(technicalSpecs) {
@@ -135,7 +187,7 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
                 }
             }
 
-            // LADO IZQUIERDO: Información textual completa + Galería (SCROLLABLE)
+            // LADO IZQUIERDO: Información textual
             Column(
                 modifier = Modifier
                     .constrainAs(infoScroll) {
@@ -149,58 +201,21 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
             ) {
                 Spacer(modifier = Modifier.height(44.dp))
-
                 Text(
-                    text = character.name.uppercase(),
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = Color(0xFFFFD700),
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp
+                    text = character.name.uppercase(), 
+                    style = MaterialTheme.typography.headlineLarge, 
+                    color = Color(0xFFFFD700), 
+                    fontWeight = FontWeight.Bold
                 )
-
-                Surface(
-                    color = Color(0xFFFFD700).copy(alpha = 0.15f),
-                    shape = RoundedCornerShape(2.dp),
-                    modifier = Modifier.padding(vertical = 1.dp)
-                ) {
-                    Text(
-                        text = character.level.uppercase(),
-                        color = Color(0xFFFFD700),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Black,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
-                    )
-                }
                 
                 InfoSection(title = "LORE", content = character.lore)
-                
-                // TÉCNICAS ESPECIALES (MÁS COMPACTAS Y PEGADAS)
-                Column(modifier = Modifier.padding(vertical = 0.dp)) {
-                    Text(
-                        text = "TÉCNICAS ESPECIALES",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Color(0xFFFFD700).copy(alpha = 0.7f),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp
-                    )
-                    character.specialAttacks.forEach { attack ->
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 0.dp)) {
-                            Box(modifier = Modifier.size(3.dp).background(Color(0xFFFFD700), CircleShape))
-                            Spacer(modifier = Modifier.width(5.dp))
-                            Text(text = attack, color = Color.White, fontSize = 11.sp)
-                        }
-                    }
-                }
-
                 InfoSection(title = "ATRIBUTOS", content = character.attributes)
                 InfoSection(title = "PODERES", content = character.powers)
                 
                 Spacer(modifier = Modifier.height(16.dp))
-                
                 GalleryCarousel(character = character)
 
                 Spacer(modifier = Modifier.height(20.dp))
-                
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -231,107 +246,71 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
             }
 
             // NAVEGACIÓN LATERAL
-            if (currentIndex > 0) {
-                IconButton(
-                    onClick = { currentIndex-- },
-                    modifier = Modifier
-                        .constrainAs(leftArrow) {
-                            start.linkTo(parent.start, margin = 8.dp)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                        .size(44.dp)
-                        .zIndex(10f)
-                        .background(Color(0xFFFFD700).copy(alpha = 0.35f), CircleShape)
-                        .border(1.5.dp, Color(0xFFFFD700), CircleShape)
-                ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.Black, modifier = Modifier.size(20.dp)) }
-            }
+            IconButton(
+                onClick = { if (currentIndex > 0) currentIndex-- },
+                modifier = Modifier
+                    .constrainAs(leftArrow) {
+                        start.linkTo(parent.start, margin = 8.dp)
+                        top.linkTo(parent.top)
+                        bottom.linkTo(parent.bottom)
+                    }
+                    .size(44.dp)
+                    .zIndex(10f)
+                    .background(Color(0xFFFFD700).copy(alpha = 0.35f), CircleShape)
+            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.Black) }
 
-            if (currentIndex < characters.size - 1) {
-                IconButton(
-                    onClick = { currentIndex++ },
-                    modifier = Modifier
-                        .constrainAs(rightArrow) {
-                            end.linkTo(parent.end, margin = 8.dp)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                        .size(44.dp)
-                        .zIndex(10f)
-                        .background(Color(0xFFFFD700).copy(alpha = 0.35f), CircleShape)
-                        .border(1.5.dp, Color(0xFFFFD700), CircleShape)
-                ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Color.Black, modifier = Modifier.size(20.dp)) }
-            }
+            IconButton(
+                onClick = { if (currentIndex < characters.size - 1) currentIndex++ },
+                modifier = Modifier
+                    .constrainAs(rightArrow) {
+                        end.linkTo(parent.end, margin = 8.dp)
+                        top.linkTo(parent.top)
+                        bottom.linkTo(parent.bottom)
+                    }
+                    .size(44.dp)
+                    .zIndex(10f)
+                    .background(Color(0xFFFFD700).copy(alpha = 0.35f), CircleShape)
+            ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Color.Black) }
         }
     }
 }
 
 @Composable
 fun TechnicalInfoRow(label: String, value: String) {
-    Row(modifier = Modifier.padding(vertical = 0.dp)) {
-        Text(
-            text = "$label: ",
-            color = Color(0xFFFFD700),
-            fontSize = 9.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.2.sp
-        )
-        Text(
-            text = value,
-            color = Color.White,
-            fontSize = 9.sp,
-            fontWeight = FontWeight.Normal
-        )
+    Row {
+        Text(text = "$label: ", color = Color(0xFFFFD700), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        Text(text = value, color = Color.White, fontSize = 9.sp)
     }
 }
 
 @Composable
 fun GalleryCarousel(character: Character) {
     var galleryIndex by remember(character.id) { mutableIntStateOf(0) }
-    
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text("ÁLBUM DE COSMOS", style = MaterialTheme.typography.labelLarge, color = Color(0xFFFFD700).copy(alpha = 0.7f), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+    Column {
+        Text("ÁLBUM DE COSMOS", color = Color(0xFFFFD700), fontSize = 11.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
-                onClick = { if (galleryIndex > 0) galleryIndex-- }, 
-                enabled = galleryIndex > 0, 
-                modifier = Modifier.size(32.dp).background(Color(0xFFFFD700).copy(alpha = 0.12f), CircleShape)
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color(0xFFFFD700), modifier = Modifier.size(14.dp)) }
+            IconButton(onClick = { if (galleryIndex > 0) galleryIndex-- }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.White) }
             
-            Box(
-                modifier = Modifier
-                    .padding(horizontal = 8.dp)
-                    .size(width = 160.dp, height = 160.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.White.copy(alpha = 0.05f))
-                    .border(1.dp, Color(0xFFFFD700).copy(alpha = 0.2f), RoundedCornerShape(8.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(painter = painterResource(id = character.gallery[galleryIndex]), null, modifier = Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit)
-                Surface(
-                    modifier = Modifier.align(Alignment.BottomEnd),
-                    color = Color.Black.copy(alpha = 0.75f),
-                    shape = RoundedCornerShape(topStart = 6.dp)
-                ) {
-                    Text("FOTO ${galleryIndex + 1}/${character.gallery.size}", color = Color(0xFFFFD700), fontSize = 9.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                }
+            Box(modifier = Modifier.size(160.dp).border(1.dp, Color(0xFFFFD700).copy(alpha = 0.3f), RoundedCornerShape(8.dp))) {
+                Image(
+                    painter = painterResource(id = character.gallery[galleryIndex]), 
+                    contentDescription = null, 
+                    modifier = Modifier.fillMaxSize().padding(4.dp), 
+                    contentScale = ContentScale.Fit
+                )
             }
             
-            IconButton(
-                onClick = { if (galleryIndex < character.gallery.size - 1) galleryIndex++ }, 
-                enabled = galleryIndex < character.gallery.size - 1, 
-                modifier = Modifier.size(32.dp).background(Color(0xFFFFD700).copy(alpha = 0.12f), CircleShape)
-            ) { Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Color(0xFFFFD700), modifier = Modifier.size(14.dp)) }
+            IconButton(onClick = { if (galleryIndex < character.gallery.size - 1) galleryIndex++ }) { Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = Color.White) }
         }
     }
 }
 
 @Composable
 fun InfoSection(title: String, content: String) {
-    Column(modifier = Modifier.padding(vertical = 0.dp)) {
-        Text(text = title, style = MaterialTheme.typography.labelLarge, color = Color(0xFFFFD700).copy(alpha = 0.7f), fontWeight = FontWeight.Bold, fontSize = 11.sp)
-        Text(text = content, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), lineHeight = 14.sp, fontSize = 12.sp)
+    Column(modifier = Modifier.padding(vertical = 4.dp)) {
+        Text(text = title, color = Color(0xFFFFD700), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(text = content, color = Color.White, fontSize = 12.sp)
     }
 }
 
@@ -339,7 +318,7 @@ fun InfoSection(title: String, content: String) {
 fun ActionButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         IconButton(onClick = { }, modifier = Modifier.size(36.dp).background(Color(0xFFFFD700), CircleShape)) 
-        { Icon(icon, null, tint = Color.Black, modifier = Modifier.size(18.dp)) }
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Color.White, fontSize = 9.sp)
+        { Icon(icon, null, tint = Color.Black, modifier = Modifier.size(20.dp)) }
+        Text(label, color = Color.White, fontSize = 9.sp)
     }
 }
