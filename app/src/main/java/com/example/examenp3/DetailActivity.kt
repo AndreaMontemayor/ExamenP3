@@ -199,6 +199,7 @@ fun DetailScreen(initialCharacter: Character, onBack: () -> Unit) {
                 GalleryCarousel(character = character)
                 Spacer(modifier = Modifier.height(16.dp))
 
+
             }
 
             Row(

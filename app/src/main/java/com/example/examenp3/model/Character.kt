@@ -2,6 +2,7 @@ package com.example.examenp3.model
 
 import java.io.Serializable
 
+// IA generated: Character data model updated to include modelUrl, phoneNumber and locationUrl for action buttons
 data class Character(
     val id: Int,
     val name: String,
@@ -14,6 +15,8 @@ data class Character(
     val lore: String,
     val attributes: String,
     val powers: String,
-    val model3D: String,
-    val mainImage: Int
+    val modelUrl: String, // Renamed from model3D as per request
+    val mainImage: Int,
+    val phoneNumber: String = "555-0123", // IA generated: Default phone number for implicit intents
+    val locationUrl: String = "https://maps.app.goo.gl/Z2Z6C6A6" // IA generated: Default location URL
 ) : Serializable

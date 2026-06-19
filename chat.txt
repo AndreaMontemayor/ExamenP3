@@ -1,0 +1,26 @@
+[2025-03-03 15:20:00]
+Description: Request to follow project guidelines.
+Prompt: utiliza el archivo gidlines
+
+[2025-03-03 15:25:00]
+Description: Fix image loading and missing 3D models.
+Prompt: chat no aparecen las imagenes cuando corro el programa areglalo plis
+- Analysis: Detected duplicate project structure. The running app (com.example.myapplication) lacks JPG resources and uses XML placeholders. 3D models were not appearing because character data in that package wasn't updated with HTTPS URLs.
+- Plan: Update character info in com.example.myapplication package, fix DetailActivity logic, and add mandatory IA annotations.
+
+[2025-03-03 15:30:00]
+Description: Fixing missing images and 3D models following strict guidelines.
+Prompt: chat no aparecen las imagenes cuando corro el programa areglalo plis
+- Action: Consolidating code in com.example.examenp3, adding IA annotations, and ensuring proper resource referencing.
+
+[2025-03-03 15:35:00]
+Description: Final fix for image visibility and 3D model integration following guidelines.
+Prompt: chat no aparecen las imagenes cuando corro el programa areglalo plis (Refined request for guidelines compliance)
+- Action: Updating DetailActivity.kt and character data with mandatory comments and simplified logic.
+- Note: Identified that XML drawables with same names as JPGs cause "shield" icons. Recommended manual deletion of XML placeholders.
+
+[2025-03-03 15:45:00]
+Description: Add action buttons (Dial, Call, Share, Location) and improve 3D viewer for Sketchfab.
+Prompt: Agrega a la pantalla de detalle del contacto tres botones de acción usando Intents implícitos de Android... Utiliza el composable ThreeDModelViewer(modelUrl) existente...
+- Action: Updating Character model, character data, and DetailActivity with Intents and enhanced 3D viewer.
+- IA generated: Added ACTION_DIAL, ACTION_CALL (with permission check), ACTION_SEND for contact info and location. Improved WebView to support Sketchfab iframes and direct links.
