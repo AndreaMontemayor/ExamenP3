@@ -68,8 +68,54 @@ fun DetailScreen(
             PortraitLayout(character, onCall, onShare, onLocation)
         }
 
-        // Navigation Arrows at the screen edges
-        NavigationArrows(onPrevious, onNext, Modifier.fillMaxSize())
+        // Navigation Arrows Area (Clickable bars at the edges)
+        Box(modifier = Modifier.fillMaxSize()) {
+            // Left Click Area (Previous)
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(80.dp)
+                    .align(Alignment.CenterStart)
+                    .clickable { onPrevious() },
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = Color.Black.copy(alpha = 0.3f),
+                    modifier = Modifier.size(56.dp)
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        contentDescription = "Anterior",
+                        tint = Color.White,
+                        modifier = Modifier.padding(8.dp).size(40.dp)
+                    )
+                }
+            }
+
+            // Right Click Area (Next)
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(80.dp)
+                    .align(Alignment.CenterEnd)
+                    .clickable { onNext() },
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = Color.Black.copy(alpha = 0.3f),
+                    modifier = Modifier.size(56.dp)
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = "Siguiente",
+                        tint = Color.White,
+                        modifier = Modifier.padding(8.dp).size(40.dp)
+                    )
+                }
+            }
+        }
 
         // Back Button
         Row(
@@ -109,7 +155,7 @@ fun PortraitLayout(
             )
         }
 
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             CharacterInfoContent(character, onCall, onShare, onLocation)
         }
     }
@@ -128,7 +174,7 @@ fun LandscapeLayout(
                 .weight(1f)
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 64.dp, end = 16.dp, top = 16.dp, bottom = 16.dp) // Extra padding for arrows
+                .padding(start = 80.dp, end = 16.dp, top = 16.dp, bottom = 16.dp) // Adjusted padding for left arrow area
         ) {
             CharacterInfoContent(character, onCall, onShare, onLocation)
         }
@@ -139,30 +185,6 @@ fun LandscapeLayout(
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
             )
-        }
-    }
-}
-
-@Composable
-fun NavigationArrows(onPrevious: () -> Unit, onNext: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxSize()) {
-        IconButton(
-            onClick = onPrevious,
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(16.dp)
-                .background(Color.Black.copy(alpha = 0.5f), CircleShape)
-        ) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Anterior", tint = Color.White, modifier = Modifier.size(48.dp))
-        }
-        IconButton(
-            onClick = onNext,
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .padding(16.dp)
-                .background(Color.Black.copy(alpha = 0.5f), CircleShape)
-        ) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Siguiente", tint = Color.White, modifier = Modifier.size(48.dp))
         }
     }
 }

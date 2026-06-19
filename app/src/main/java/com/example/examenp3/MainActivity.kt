@@ -79,21 +79,19 @@ class MainActivity : ComponentActivity() {
                         
                         DetailScreen(
                             character = character,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.navigate("selection") {
+                                popUpTo("selection") { inclusive = true }
+                            } },
                             onNext = {
                                 val nextIndex = (currentIndex + 1) % allCharacters.size
                                 navController.navigate("detail/${allCharacters[nextIndex].id}") {
-                                    popUpTo("selection") { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
+                                    popUpTo("detail/{characterId}") { inclusive = true }
                                 }
                             },
                             onPrevious = {
                                 val prevIndex = if (currentIndex <= 0) allCharacters.size - 1 else currentIndex - 1
                                 navController.navigate("detail/${allCharacters[prevIndex].id}") {
-                                    popUpTo("selection") { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
+                                    popUpTo("detail/{characterId}") { inclusive = true }
                                 }
                             },
                             onCall = { number ->
@@ -136,7 +134,7 @@ fun MainSelectionScreen(characters: List<Character>, onCharacterClick: (Characte
             )
     ) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(3), // Adjusted for landscape
+            columns = GridCells.Fixed(3),
             contentPadding = PaddingValues(top = 64.dp, start = 16.dp, end = 16.dp, bottom = 32.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -191,7 +189,7 @@ fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
 @Composable
 fun CharacterGridCard(character: Character, onCharacterClick: (Character) -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).clickable { onCharacterClick(character) }, // Adjusted aspectRatio for landscape cards
+        modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).clickable { onCharacterClick(character) },
         colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.05f)),
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, Color(0xFFFFD700).copy(alpha = 0.3f))
