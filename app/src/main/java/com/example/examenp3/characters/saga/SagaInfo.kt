@@ -16,8 +16,5 @@ val SagaData = Character(
     lore = "El Santo de Oro de Géminis, conocido como uno de los más poderosos de su generación. Posee una personalidad dual que lo llevó a usurpar el trono del Patriarca.",
     attributes = "Fuerza: 10, Agilidad: 9, Sabiduría: 7, Cosmos: Infinito",
     powers = "Control mental, manipulación del espacio y dimensiones.",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO(),
     model3D = TODO(),
 )

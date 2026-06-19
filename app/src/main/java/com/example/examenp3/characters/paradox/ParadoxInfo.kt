@@ -12,12 +12,14 @@ val ParadoxData = Character(
     loyalty = "Pallas / Atenea",
     specialAttacks = listOf("Crossroad Mirage", "Final Destiny", "Scarlet Janus"),
     mainImage = R.drawable.paradox,
-    gallery = listOf(R.drawable.paradox1, R.drawable.paradox2, R.drawable.paradox3, R.drawable.paradox4),
+    gallery = listOf(
+        R.drawable.paradox1,
+        R.drawable.paradox2,
+        R.drawable.paradox3,
+        R.drawable.paradox4
+    ),
     lore = "La primera mujer Santo de Géminis en la era de Omega. Su amor obsesivo y su odio extremo reflejan la dualidad de su constelación.",
     attributes = "Fuerza: B, Agilidad: A, Sabiduría: A, Cosmos: S",
     powers = "Crossroad Mirage, Final Destiny, Scarlet Janus.",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO(),
     model3D = TODO()
 )

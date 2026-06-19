@@ -12,12 +12,14 @@ val AsprosData = Character(
     loyalty = "Atenea",
     specialAttacks = listOf("Galaxian Explosion", "Another Dimension", "Arc Impulse"),
     mainImage = R.drawable.aspros,
-    gallery = listOf(R.drawable.aspros1, R.drawable.aspros2, R.drawable.aspros3, R.drawable.aspros4),
+    gallery = listOf(
+        R.drawable.aspros1,
+        R.drawable.aspros2,
+        R.drawable.aspros3,
+        R.drawable.aspros4
+    ),
     lore = "El Santo de Géminis de la era de The Lost Canvas. Su ambición lo llevó a la traición, pero su alma buscó la redención en la batalla final contra Mephistopheles.",
     attributes = "Fuerza: S, Agilidad: S, Sabiduría: A, Cosmos: S",
     powers = "Galaxian Explosion, Another Dimension, Arc Impulse.",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO(),
     model3D = TODO()
 )

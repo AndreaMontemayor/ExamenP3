@@ -17,8 +17,5 @@ val KanonData = Character(
     lore = "Hermano gemelo de Saga. Tras ser encerrado en Cabo Sunión, despertó a Poseidón y más tarde se redimió como Santo de Géminis en la guerra contra Hades.",
     attributes = "Fuerza: A, Agilidad: S, Sabiduría: B, Cosmos: S",
     powers = "Manipulación de ilusiones y dimensiones marinas.",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO(),
     model3D = TODO()
 )

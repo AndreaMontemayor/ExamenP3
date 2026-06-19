@@ -21,8 +21,5 @@ val IntegraData = Character(
     lore = "Hermana gemela de Paradox. A diferencia de su hermana, su lealtad a Atenea es inquebrantable y posee una voluntad de hierro.",
     attributes = "Fuerza: A, Agilidad: A, Sabiduría: S, Cosmos: A",
     powers = "Galaxian Explosion, Another Dimension.",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO(),
-    model3D = TODO(),
+    model3D = TODO()
 )

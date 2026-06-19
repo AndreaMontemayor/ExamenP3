@@ -16,8 +16,5 @@ val CainData = Character(
     lore = "El Santo de Géminis del siglo XVIII en Next Dimension. Es un hombre de gran rectitud, pero vive atormentado por la 'broma de los dioses' que habita en él.",
     attributes = "Fuerza: S, Agilidad: A, Sabiduría: S, Cosmos: S",
     powers = "Gran poder destructivo físico y espiritual.",
-    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
-    modelUrl = TODO(),
-    phoneNumber = TODO(),
-    locationUrl = TODO()
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
 )

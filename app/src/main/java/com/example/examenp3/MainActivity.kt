@@ -45,11 +45,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             ExamenP3Theme {
                 MainSelectionScreen(onCharacterClick = { character ->
                     val intent = Intent(this, DetailActivity::class.java).apply {
-                        PutExtra("character", character)
+                        putExtra("character", character)
                     }
                     startActivity(intent)
                 })
@@ -58,7 +59,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun Intent.PutExtra(string: String, character: Character) {}
+private fun Intent.PutExtra(string: String) {}
 
 @Composable
 fun MainSelectionScreen(onCharacterClick: (Character) -> Unit) {
@@ -161,3 +162,4 @@ fun CharacterGridCard(character: Character, onCharacterClick: (Character) -> Uni
         }
     }
 }
+ 
