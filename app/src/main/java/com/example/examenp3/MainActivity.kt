@@ -74,10 +74,28 @@ class MainActivity : ComponentActivity() {
                         arguments = listOf(navArgument("characterId") { type = NavType.IntType })
                     ) { backStackEntry ->
                         val characterId = backStackEntry.arguments?.getInt("characterId")
-                        val character = allCharacters.find { it.id == characterId } ?: SagaData
+                        val currentIndex = allCharacters.indexOfFirst { it.id == characterId }
+                        val character = if (currentIndex != -1) allCharacters[currentIndex] else SagaData
+                        
                         DetailScreen(
                             character = character,
                             onBack = { navController.popBackStack() },
+                            onNext = {
+                                val nextIndex = (currentIndex + 1) % allCharacters.size
+                                navController.navigate("detail/${allCharacters[nextIndex].id}") {
+                                    popUpTo("selection") { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            onPrevious = {
+                                val prevIndex = if (currentIndex <= 0) allCharacters.size - 1 else currentIndex - 1
+                                navController.navigate("detail/${allCharacters[prevIndex].id}") {
+                                    popUpTo("selection") { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
                             onCall = { number ->
                                 val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
                                 startActivity(intent)
@@ -118,17 +136,17 @@ fun MainSelectionScreen(characters: List<Character>, onCharacterClick: (Characte
             )
     ) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
+            columns = GridCells.Fixed(3), // Adjusted for landscape
             contentPadding = PaddingValues(top = 64.dp, start = 16.dp, end = 16.dp, bottom = 32.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.fillMaxSize()
         ) {
-            item(span = { GridItemSpan(2) }) {
+            item(span = { GridItemSpan(3) }) {
                 HeaderSection()
             }
 
-            item(span = { GridItemSpan(2) }) {
+            item(span = { GridItemSpan(3) }) {
                 SearchBar(query = searchQuery, onQueryChange = { searchQuery = it })
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -173,7 +191,7 @@ fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
 @Composable
 fun CharacterGridCard(character: Character, onCharacterClick: (Character) -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().aspectRatio(0.8f).clickable { onCharacterClick(character) },
+        modifier = Modifier.fillMaxWidth().aspectRatio(1.2f).clickable { onCharacterClick(character) }, // Adjusted aspectRatio for landscape cards
         colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.05f)),
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, Color(0xFFFFD700).copy(alpha = 0.3f))

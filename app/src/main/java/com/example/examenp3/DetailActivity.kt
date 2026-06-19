@@ -1,6 +1,5 @@
 package com.example.examenp3
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,10 +10,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Share
@@ -42,6 +44,8 @@ class DetailActivity : ComponentActivity() {
 fun DetailScreen(
     character: Character,
     onBack: () -> Unit,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
     onCall: (String) -> Unit,
     onShare: (String) -> Unit,
     onLocation: (String) -> Unit
@@ -59,11 +63,15 @@ fun DetailScreen(
             )
     ) {
         if (isLandscape) {
-            LandscapeLayout(character, onBack, onCall, onShare, onLocation)
+            LandscapeLayout(character, onCall, onShare, onLocation)
         } else {
-            PortraitLayout(character, onBack, onCall, onShare, onLocation)
+            PortraitLayout(character, onCall, onShare, onLocation)
         }
 
+        // Navigation Arrows at the screen edges
+        NavigationArrows(onPrevious, onNext, Modifier.fillMaxSize())
+
+        // Back Button
         Row(
             modifier = Modifier
                 .statusBarsPadding()
@@ -82,7 +90,6 @@ fun DetailScreen(
 @Composable
 fun PortraitLayout(
     character: Character,
-    onBack: () -> Unit,
     onCall: (String) -> Unit,
     onShare: (String) -> Unit,
     onLocation: (String) -> Unit
@@ -111,12 +118,20 @@ fun PortraitLayout(
 @Composable
 fun LandscapeLayout(
     character: Character,
-    onBack: () -> Unit,
     onCall: (String) -> Unit,
     onShare: (String) -> Unit,
     onLocation: (String) -> Unit
 ) {
     Row(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 64.dp, end = 16.dp, top = 16.dp, bottom = 16.dp) // Extra padding for arrows
+        ) {
+            CharacterInfoContent(character, onCall, onShare, onLocation)
+        }
         Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
             Image(
                 painter = painterResource(id = character.mainImage),
@@ -125,14 +140,29 @@ fun LandscapeLayout(
                 contentScale = ContentScale.Crop
             )
         }
-        Column(
+    }
+}
+
+@Composable
+fun NavigationArrows(onPrevious: () -> Unit, onNext: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxSize()) {
+        IconButton(
+            onClick = onPrevious,
             modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .verticalScroll(rememberScrollState())
+                .align(Alignment.CenterStart)
                 .padding(16.dp)
+                .background(Color.Black.copy(alpha = 0.5f), CircleShape)
         ) {
-            CharacterInfoContent(character, onCall, onShare, onLocation)
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Anterior", tint = Color.White, modifier = Modifier.size(48.dp))
+        }
+        IconButton(
+            onClick = onNext,
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(16.dp)
+                .background(Color.Black.copy(alpha = 0.5f), CircleShape)
+        ) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Siguiente", tint = Color.White, modifier = Modifier.size(48.dp))
         }
     }
 }
