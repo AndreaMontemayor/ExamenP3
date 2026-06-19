@@ -6,6 +6,9 @@ import com.example.examenp3.model.Character
 val CainData = Character(
     id = 4,
     name = "Caín",
+    zodiacSign = "Géminis",
+    age = "25 años",
+    armor = "Armadura de Oro de Géminis",
     level = "Caballero de Oro (Siglo XVIII)",
     status = "Desaparecido",
     origin = "Next Dimension",
@@ -16,5 +19,6 @@ val CainData = Character(
     lore = "El Santo de Géminis del siglo XVIII en Next Dimension. Es un hombre de gran rectitud, pero vive atormentado por la 'broma de los dioses' que habita en él.",
     attributes = "Fuerza: S, Agilidad: A, Sabiduría: S, Cosmos: S",
     powers = "Gran poder destructivo físico y espiritual.",
-    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+    funFacts = "Es el hermano mayor de Abel.",
+    additionalInfo = "Se dice que es el Caballero de Géminis más poderoso de su era."
 )

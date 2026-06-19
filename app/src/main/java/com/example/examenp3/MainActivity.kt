@@ -1,6 +1,7 @@
 package com.example.examenp3
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -30,6 +31,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.examenp3.characters.abel.AbelData
 import com.example.examenp3.characters.aspros.AsprosData
 import com.example.examenp3.characters.cain.CainData
@@ -48,27 +54,57 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ExamenP3Theme {
-                MainSelectionScreen(onCharacterClick = { character ->
-                    val intent = Intent(this, DetailActivity::class.java).apply {
-                        putExtra("character", character)
+                val navController = rememberNavController()
+                val allCharacters = listOf(
+                    SagaData, KanonData, ParadoxData, IntegraData,
+                    CainData, AbelData, AsprosData, DefterosData
+                )
+
+                NavHost(navController = navController, startDestination = "selection") {
+                    composable("selection") {
+                        MainSelectionScreen(
+                            characters = allCharacters,
+                            onCharacterClick = { character ->
+                                navController.navigate("detail/${character.id}")
+                            }
+                        )
                     }
-                    startActivity(intent)
-                })
+                    composable(
+                        "detail/{characterId}",
+                        arguments = listOf(navArgument("characterId") { type = NavType.IntType })
+                    ) { backStackEntry ->
+                        val characterId = backStackEntry.arguments?.getInt("characterId")
+                        val character = allCharacters.find { it.id == characterId } ?: SagaData
+                        DetailScreen(
+                            character = character,
+                            onBack = { navController.popBackStack() },
+                            onCall = { number ->
+                                val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
+                                startActivity(intent)
+                            },
+                            onShare = { text ->
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_TEXT, text)
+                                }
+                                startActivity(Intent.createChooser(intent, "Compartir Caballero"))
+                            },
+                            onLocation = { url ->
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                startActivity(intent)
+                            }
+                        )
+                    }
+                }
             }
         }
     }
 }
 
-private fun Intent.PutExtra(string: String) {}
-
 @Composable
-fun MainSelectionScreen(onCharacterClick: (Character) -> Unit) {
-    val allCharacters = listOf(
-        SagaData, KanonData, ParadoxData, IntegraData,
-        CainData, AbelData, AsprosData, DefterosData
-    )
+fun MainSelectionScreen(characters: List<Character>, onCharacterClick: (Character) -> Unit) {
     var searchQuery by remember { mutableStateOf("") }
-    val filteredCharacters = allCharacters.filter { 
+    val filteredCharacters = characters.filter { 
         it.name.contains(searchQuery, ignoreCase = true) 
     }
 
@@ -162,4 +198,3 @@ fun CharacterGridCard(character: Character, onCharacterClick: (Character) -> Uni
         }
     }
 }
- 

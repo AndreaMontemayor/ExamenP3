@@ -6,6 +6,9 @@ import com.example.examenp3.model.Character
 val ParadoxData = Character(
     id = 2,
     name = "Paradox",
+    zodiacSign = "Géminis",
+    age = "Unknown",
+    armor = "Armadura de Oro de Géminis (Omega)",
     level = "Caballero de Oro (Omega)",
     status = "Desconocido",
     origin = "Saint Seiya Omega",
@@ -21,5 +24,6 @@ val ParadoxData = Character(
     lore = "La primera mujer Santo de Géminis en la era de Omega. Su amor obsesivo y su odio extremo reflejan la dualidad de su constelación.",
     attributes = "Fuerza: B, Agilidad: A, Sabiduría: A, Cosmos: S",
     powers = "Crossroad Mirage, Final Destiny, Scarlet Janus.",
-    model3D = TODO()
+    funFacts = "Es la hermana gemela mayor de Integra.",
+    additionalInfo = "Se convirtió en Palasiana después de ser derrotada por Integra."
 )

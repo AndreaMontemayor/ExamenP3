@@ -6,6 +6,9 @@ import com.example.examenp3.model.Character
 val IntegraData = Character(
     id = 3,
     name = "Integra",
+    zodiacSign = "Géminis",
+    age = "Unknown",
+    armor = "Armadura de Oro de Géminis (Omega)",
     level = "Caballero de Oro (Omega)",
     status = "Viva",
     origin = "Saint Seiya Omega",
@@ -21,5 +24,6 @@ val IntegraData = Character(
     lore = "Hermana gemela de Paradox. A diferencia de su hermana, su lealtad a Atenea es inquebrantable y posee una voluntad de hierro.",
     attributes = "Fuerza: A, Agilidad: A, Sabiduría: S, Cosmos: A",
     powers = "Galaxian Explosion, Another Dimension.",
-    model3D = TODO()
+    funFacts = "Es la hermana gemela menor de Paradox.",
+    additionalInfo = "Apareció para detener la traición de su hermana durante la guerra contra Pallas."
 )
