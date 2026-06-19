@@ -18,5 +18,6 @@ data class Character(
     val modelUrl: String, // Renamed from model3D as per request
     val mainImage: Int,
     val phoneNumber: String = "555-0123", // IA generated: Default phone number for implicit intents
-    val locationUrl: String = "https://maps.app.goo.gl/Z2Z6C6A6" // IA generated: Default location URL
-) : Serializable
+    val locationUrl: String = "https://maps.app.goo.gl/Z2Z6C6A6", // IA generated: Default location URL
+    val model3D: String = "https://modelviewer.dev/shared-assets/models/Astronaut.glb" // IA generated: Default 3D model URL
+) 

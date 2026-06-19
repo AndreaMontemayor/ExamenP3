@@ -16,5 +16,8 @@ val AbelData = Character(
     lore = "Hermano de Caín. Representa el lado maligno que surge de la anomalía física de su hermano. Es astuto y despiadado.",
     attributes = "Fuerza: A, Agilidad: S, Sabiduría: B, Cosmos: A",
     powers = "Galaxian Explosion, Genma Ken.",
-    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb" // URL HTTPS del modelo 3D
+    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
+    modelUrl = TODO(),
+    phoneNumber = TODO(),
+    locationUrl = TODO() // URL HTTPS del modelo 3D
 )

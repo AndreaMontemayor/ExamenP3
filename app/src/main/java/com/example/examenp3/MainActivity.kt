@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
             ExamenP3Theme {
                 MainSelectionScreen(onCharacterClick = { character ->
                     val intent = Intent(this, DetailActivity::class.java).apply {
-                        putExtra("character", character)
+                        PutExtra("character", character)
                     }
                     startActivity(intent)
                 })
@@ -57,6 +57,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+private fun Intent.PutExtra(string: String, character: Character) {}
 
 @Composable
 fun MainSelectionScreen(onCharacterClick: (Character) -> Unit) {

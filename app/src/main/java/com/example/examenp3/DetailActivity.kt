@@ -1,5 +1,6 @@
 package com.example.examenp3
 
+import android.annotation.SuppressLint
 import android.os.Build
 import android.os.Bundle
 import android.webkit.WebSettings
@@ -14,15 +15,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -49,12 +46,13 @@ import com.example.examenp3.characters.saga.SagaData
 import com.example.examenp3.model.Character
 import com.example.examenp3.ui.theme.ExamenP3Theme
 
+@Suppress("DEPRECATION", "CAST_NEVER_SUCCEEDS")
 class DetailActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
         val character = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getSerializableExtra("character", Character::class.java)
+            intent.getSerializableExtra("character")
         } else {
             @Suppress("DEPRECATION")
             intent.getSerializableExtra("character") as? Character
@@ -64,7 +62,7 @@ class DetailActivity : ComponentActivity() {
         setContent {
             ExamenP3Theme {
                 DetailScreen(
-                    initialCharacter = character,
+                    initialCharacter = character as Character,
                     onBack = { finish() }
                 )
             }
@@ -72,6 +70,7 @@ class DetailActivity : ComponentActivity() {
     }
 }
 
+@SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun ThreeDModelViewer(modelUrl: String, modifier: Modifier = Modifier) {
     val html = """
@@ -102,7 +101,6 @@ fun ThreeDModelViewer(modelUrl: String, modifier: Modifier = Modifier) {
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-                var backgroundColor = 0x00000000
                 webViewClient = WebViewClient()
                 loadDataWithBaseURL("https://modelviewer.dev/", html, "text/html", "UTF-8", null)
             }

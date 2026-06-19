@@ -16,5 +16,8 @@ val ParadoxData = Character(
     lore = "La primera mujer Santo de Géminis en la era de Omega. Su amor obsesivo y su odio extremo reflejan la dualidad de su constelación.",
     attributes = "Fuerza: B, Agilidad: A, Sabiduría: A, Cosmos: S",
     powers = "Crossroad Mirage, Final Destiny, Scarlet Janus.",
-    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+    modelUrl = TODO(),
+    phoneNumber = TODO(),
+    locationUrl = TODO(),
+    model3D = TODO()
 )

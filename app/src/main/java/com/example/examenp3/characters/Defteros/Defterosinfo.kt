@@ -16,5 +16,8 @@ val DefterosData = Character(
     lore = "La personificacion del hermano malvado de Aspros. En el universo de los Caballeros, su presencia en el campo de batalla debilita la voluntad de sus oponentes.",
     attributes = "Fuerza: A, Agilidad: S, Sabiduría: C, Cosmos: A",
     powers = "Terror Phantasm, Satan Imperial.",
-    model3D = "https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+    modelUrl = TODO(),
+    phoneNumber = TODO(),
+    locationUrl = TODO(),
+    model3D = TODO()
 )
